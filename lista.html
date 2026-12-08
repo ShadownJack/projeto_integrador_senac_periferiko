@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PERIFERIKO - personalize teclado, mouse e controle para jogos de luta.">
+<title>Produtos | PERIFERIKO</title>
+<link rel="icon" href="img/logotipoperiferiko.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="lista">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header id="site-header"></header>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<main id="conteudo">
+
+<section class="container">
+  <div class="page-head"><div><h1>Produtos</h1><p class="muted">Periféricos para quem treina combo todo dia. Preços são fictícios (protótipo de testes).</p></div>
+  <a class="btn ghost" href="personalizar.html">Ir para personalização</a></div>
+  <div class="toolbar">
+    <input id="busca" type="search" placeholder="Buscar produto..." aria-label="Buscar produto" data-testid="busca">
+    <select id="filtro-cat" aria-label="Categoria" data-testid="filtro-cat"><option value="">Todas as categorias</option><option value="teclado">Teclados</option><option value="mouse">Mouses</option><option value="controle">Controles</option><option value="acessorio">Acessórios</option></select>
+    <select id="ordem" aria-label="Ordenar" data-testid="ordem"><option value="">Ordenar</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome (A–Z)</option></select>
+  </div>
+  <p id="contagem" class="muted" aria-live="polite"></p>
+  <div id="grid" class="products" data-testid="lista-produtos"></div>
+  <div id="vazio" class="empty" hidden><h3>Nenhum produto encontrado</h3><p>Tente outro termo ou limpe os filtros.</p><button class="btn ghost" id="limpar">Limpar filtros</button></div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/app.js"></script>
+</body>
+</html>

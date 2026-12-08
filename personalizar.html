@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PERIFERIKO - personalize teclado, mouse e controle para jogos de luta.">
+<title>Personalizar | PERIFERIKO</title>
+<link rel="icon" href="img/logotipoperiferiko.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="personalizar">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header id="site-header"></header>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<main id="conteudo">
+
+<section class="container">
+  <div class="page-head"><div><h1>Personalização</h1><p class="muted">Escolha o periférico, ajuste e adicione ao carrinho. Mudanças ficam salvas no navegador.</p></div></div>
+  <ol class="steps"><li>1. Escolha o produto</li><li>2. Preset de jogo</li><li>3. Ajuste os controles</li><li>4. Salve ou compre</li></ol>
+  <div class="custom">
+    <div class="custom-main">
+      <div class="card"><h2>1. Produto</h2>
+        <div class="tabs" id="kind-tabs"><button class="tab" data-kind="teclado" data-testid="kind-teclado">Teclado</button><button class="tab" data-kind="mouse" data-testid="kind-mouse">Mouse</button><button class="tab" data-kind="controle" data-testid="kind-controle">Controle</button></div>
+        <select id="sel-produto" aria-label="Produto" data-testid="sel-produto"></select></div>
+      <div class="card"><h2>2. Preset de jogo</h2><p class="muted">Sugestões iniciais para começar; ajuste ao seu estilo. Não são mapeamentos oficiais.</p>
+        <div id="presets" class="chips"></div></div>
+      <div class="card"><h2>3. Ajustes</h2><div id="alert-custom" class="alert" role="alert" hidden></div><div id="editor"></div></div>
+    </div>
+    <aside class="card summary" aria-label="Resumo">
+      <h2>Resumo</h2>
+      <div id="preview" class="preview"></div>
+      <dl id="resumo"></dl>
+      <div class="total"><span>Total</span><strong id="total" data-testid="custom-total">R$ 0,00</strong></div>
+      <button class="btn primary block" id="btn-add" data-testid="custom-add">Adicionar ao carrinho</button>
+      <button class="btn ghost block" id="btn-save" data-testid="custom-save">Salvar setup</button>
+      <button class="btn ghost block" id="btn-reset" data-testid="custom-reset">Restaurar padrão</button>
+    </aside>
+  </div>
+  <div class="card" style="margin-top:1.5rem"><h2>Meus setups salvos</h2><div id="saved" class="saved"></div></div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/app.js"></script>
+</body>
+</html>

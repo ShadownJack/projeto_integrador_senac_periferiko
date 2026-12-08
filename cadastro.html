@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PERIFERIKO - personalize teclado, mouse e controle para jogos de luta.">
+<title>Cadastro | PERIFERIKO</title>
+<link rel="icon" href="img/logotipoperiferiko.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cadastro">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header id="site-header"></header>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<main id="conteudo">
+
+<section class="container narrow">
+  <h1>Cadastro</h1>
+  <div class="tabs" role="tablist">
+    <button class="tab active" role="tab" data-tab="conta" aria-selected="true" data-testid="tab-conta">Criar conta</button>
+    <button class="tab" role="tab" data-tab="produto" aria-selected="false" data-testid="tab-produto">Cadastrar produto</button>
+  </div>
+
+  <form id="form-conta" class="card form" novalidate data-testid="form-conta">
+    <div id="alert-conta" class="alert" role="alert" hidden></div>
+    <div class="grid2">
+      <div class="field"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" data-testid="cad-nome"><small class="err" data-err-for="nome"></small></div>
+      <div class="field"><label for="apelido">Apelido (gamertag)</label><input id="apelido" name="apelido" maxlength="16" placeholder="Ex.: Ryu_BR" data-testid="cad-apelido"><small class="hint">3 a 16 caracteres: letras, números e _</small><small class="err" data-err-for="apelido"></small></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="c-email">E-mail</label><input id="c-email" name="email" type="email" autocomplete="email" data-testid="cad-email"><small class="err" data-err-for="email"></small></div>
+      <div class="field"><label for="cpf">CPF</label><input id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" data-mask="cpf" data-testid="cad-cpf"><small class="err" data-err-for="cpf"></small></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="c-senha">Senha</label><input id="c-senha" name="senha" type="password" autocomplete="new-password" data-testid="cad-senha"><small class="hint">Mínimo 8 caracteres, com letra e número.</small><div class="meter" aria-hidden="true"><span id="meter-bar"></span></div><small class="err" data-err-for="senha"></small></div>
+      <div class="field"><label for="c-conf">Confirmar senha</label><input id="c-conf" name="confirma" type="password" autocomplete="new-password" data-testid="cad-confirma"><small class="err" data-err-for="confirma"></small></div>
+    </div>
+    <div class="field"><label for="plataforma">Plataforma principal</label>
+      <select id="plataforma" name="plataforma" data-testid="cad-plataforma"><option value="">Selecione...</option><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo Switch</option><option>Arcade</option></select>
+      <small class="err" data-err-for="plataforma"></small></div>
+    <label class="check"><input type="checkbox" name="termos" data-testid="cad-termos"> Li e aceito os termos e a política de privacidade (LGPD).</label>
+    <small class="err" data-err-for="termos"></small>
+    <button class="btn primary block" type="submit" data-testid="cad-submit">Criar conta</button>
+    <p class="muted center">Já tem conta? <a href="index.html">Entrar</a></p>
+  </form>
+
+  <form id="form-produto" class="card form" novalidate hidden data-testid="form-produto">
+    <p class="muted">Exige login. O produto cadastrado aparece na listagem com o selo “Cadastrado por você”.</p>
+    <div id="alert-produto" class="alert" role="alert" hidden></div>
+    <div class="grid2">
+      <div class="field"><label for="p-nome">Nome do produto</label><input id="p-nome" name="nome" maxlength="40" data-testid="prod-nome"><small class="err" data-err-for="nome"></small></div>
+      <div class="field"><label for="p-cat">Categoria</label><select id="p-cat" name="categoria" data-testid="prod-categoria"><option value="">Selecione...</option><option value="teclado">Teclado</option><option value="mouse">Mouse</option><option value="controle">Controle</option><option value="acessorio">Acessório</option></select><small class="err" data-err-for="categoria"></small></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="p-preco">Preço (R$)</label><input id="p-preco" name="preco" inputmode="decimal" placeholder="199,90" data-testid="prod-preco"><small class="err" data-err-for="preco"></small></div>
+      <div class="field"><label for="p-desc">Descrição curta</label><input id="p-desc" name="descricao" maxlength="90" data-testid="prod-desc"><small class="err" data-err-for="descricao"></small></div>
+    </div>
+    <button class="btn primary block" type="submit" data-testid="prod-submit">Cadastrar produto</button>
+  </form>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/app.js"></script>
+</body>
+</html>

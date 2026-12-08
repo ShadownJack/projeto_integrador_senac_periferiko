@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PERIFERIKO - personalize teclado, mouse e controle para jogos de luta.">
+<title>Carrinho e compra | PERIFERIKO</title>
+<link rel="icon" href="img/logotipoperiferiko.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="carrinho">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header id="site-header"></header>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<main id="conteudo">
+
+<section class="container">
+  <h1>Carrinho e compra</h1>
+  <div id="checkout-area" class="checkout">
+    <div class="card"><h2>Itens</h2><div id="cart-items" data-testid="cart-items"></div></div>
+    <form id="form-compra" class="card form" novalidate data-testid="form-compra">
+      <h2>Entrega e pagamento</h2>
+      <div id="alert-compra" class="alert" role="alert" hidden></div>
+      <div class="grid2">
+        <div class="field"><label for="cep">CEP</label><input id="cep" name="cep" inputmode="numeric" placeholder="00000-000" data-mask="cep" data-testid="buy-cep"><small class="err" data-err-for="cep"></small></div>
+        <div class="field"><label for="numero">Número</label><input id="numero" name="numero" data-testid="buy-numero"><small class="err" data-err-for="numero"></small></div>
+      </div>
+      <div class="field"><label for="endereco">Endereço</label><input id="endereco" name="endereco" data-testid="buy-endereco"><small class="err" data-err-for="endereco"></small></div>
+      <div class="field"><label for="pagamento">Forma de pagamento</label><select id="pagamento" name="pagamento" data-testid="buy-pagamento"><option value="">Selecione...</option><option value="pix">Pix</option><option value="cartao">Cartão (simulado)</option><option value="boleto">Boleto (simulado)</option></select><small class="err" data-err-for="pagamento"></small></div>
+      <div id="card-box" hidden>
+        <div class="field"><label for="cartao">Número do cartão</label><input id="cartao" name="cartao" inputmode="numeric" placeholder="Número de teste" data-mask="card" data-testid="buy-cartao"><small class="hint">Protótipo: não digite um cartão real. Nada é enviado.</small><small class="err" data-err-for="cartao"></small></div>
+      </div>
+      <div class="total"><span>Total</span><strong id="cart-total" data-testid="cart-total">R$ 0,00</strong></div>
+      <button class="btn primary block" type="submit" data-testid="buy-submit">Finalizar compra</button>
+    </form>
+  </div>
+  <div id="success" class="card center" hidden data-testid="compra-sucesso"></div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/app.js"></script>
+</body>
+</html>

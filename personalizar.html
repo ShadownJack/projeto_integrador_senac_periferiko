@@ -22,9 +22,14 @@
   <ol class="steps"><li>1. Escolha o produto</li><li>2. Preset de jogo</li><li>3. Ajuste os controles</li><li>4. Salve ou compre</li></ol>
   <div class="custom">
     <div class="custom-main">
-      <div class="card"><h2>1. Produto</h2>
+      <div class="card"><h2>1. Produto e Edição</h2>
         <div class="tabs" id="kind-tabs"><button class="tab" data-kind="teclado" data-testid="kind-teclado">Teclado</button><button class="tab" data-kind="mouse" data-testid="kind-mouse">Mouse</button><button class="tab" data-kind="controle" data-testid="kind-controle">Controle</button></div>
-        <select id="sel-produto" aria-label="Produto" data-testid="sel-produto"></select></div>
+        <select id="sel-produto" aria-label="Produto" data-testid="sel-produto"></select>
+        <div class="edition-block">
+          <span class="edition-label">Edição do periférico</span>
+          <div id="edicoes" class="editions-grid" data-testid="edicoes-grid"></div>
+        </div>
+      </div>
       <div class="card"><h2>2. Preset de jogo</h2><p class="muted">Sugestões iniciais para começar; ajuste ao seu estilo. Não são mapeamentos oficiais.</p>
         <div id="presets" class="chips"></div></div>
       <div class="card"><h2>3. Ajustes</h2><div id="alert-custom" class="alert" role="alert" hidden></div><div id="editor"></div></div>
@@ -32,6 +37,7 @@
     <aside class="card summary" aria-label="Resumo">
       <h2>Resumo</h2>
       <div id="preview" class="preview"></div>
+      <div id="preview-thumbs" class="preview-thumbs" hidden></div>
       <dl id="resumo"></dl>
       <div class="total"><span>Total</span><strong id="total" data-testid="custom-total">R$ 0,00</strong></div>
       <button class="btn primary block" id="btn-add" data-testid="custom-add">Adicionar ao carrinho</button>

@@ -56,7 +56,23 @@
     </div>
     <div class="grid2">
       <div class="field"><label for="p-preco">Preço (R$)</label><input id="p-preco" name="preco" inputmode="decimal" placeholder="199,90" data-testid="prod-preco"><small class="err" data-err-for="preco"></small></div>
-      <div class="field"><label for="p-desc">Descrição curta</label><input id="p-desc" name="descricao" maxlength="90" data-testid="prod-desc"><small class="err" data-err-for="descricao"></small></div>
+      <div class="field"><label for="p-rgb">Iluminação RGB</label>
+        <select id="p-rgb" name="rgb" data-testid="prod-rgb">
+          <option value="">Selecione...</option>
+          <option value="nao">Não possui RGB</option>
+          <option value="sim">Possui iluminação RGB</option>
+          <option value="keycaps">Possui luz RGB nas keycaps</option>
+        </select>
+        <small class="err" data-err-for="rgb"></small>
+      </div>
+    </div>
+    <div class="field"><label for="p-desc">Descrição curta</label><input id="p-desc" name="descricao" maxlength="110" placeholder="Ex.: Layout 75%, switches lineares e luz RGB nas keycaps." data-testid="prod-desc"><small class="err" data-err-for="descricao"></small></div>
+    <div class="field">
+      <label for="p-imgs">Imagens do produto (opcional — até 4 imagens)</label>
+      <input id="p-imgs" name="imagens" type="file" accept="image/*" multiple data-testid="prod-imgs">
+      <small class="hint" id="p-imgs-count">0/4 imagens adicionadas. A ordem 1–4 corresponde às edições (K.O. Champion, Cyber Modder, Midnight Stealth e Arcade Nostalgia) na personalização.</small>
+      <small class="err" data-err-for="imagens"></small>
+      <div id="p-imgs-preview" class="img-preview-grid"></div>
     </div>
     <button class="btn primary block" type="submit" data-testid="prod-submit">Cadastrar produto</button>
   </form>

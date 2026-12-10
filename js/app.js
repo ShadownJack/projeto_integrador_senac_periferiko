@@ -438,7 +438,8 @@ function pageCustom() {
     polling: 1000,
     deadzone: 8,
     gatilho: 50,
-    switchTipo: 'Linear'
+    switchTipo: 'Linear',
+    nomeTeclado: ''
   });
   const alertEl = $('#alert-custom');
   const ed = $('#editor');
@@ -516,6 +517,9 @@ function pageCustom() {
     } else {
       h += `<div class="row"><span>Iluminação RGB</span><span class="muted">Este modelo não possui RGB</span></div>`;
     }
+    if (kind === 'teclado') {
+      h += `<div class="row"><label for="nome-teclado">Texto ou nome para gravar no teclado</label><input id="nome-teclado" type="text" value="${esc(cfg.nomeTeclado)}" placeholder="Digite o texto ou nome"></div>`;
+    }
 
     ed.innerHTML = h;
     if ($('#sw')) $('#sw').value = cfg.switchTipo;
@@ -561,6 +565,7 @@ function pageCustom() {
       ['Base', brl(prod.preco)],
       ['Personalização', brl(extra())]
     ];
+    if (kind === 'teclado' && cfg.nomeTeclado.trim()) rows.push(['Texto ou nome no teclado', cfg.nomeTeclado.trim()]);
     if (kind === 'mouse') rows.push(['DPI / polling', cfg.dpi + ' / ' + cfg.polling + ' Hz'], ['Mapeamento', 'Configurado via software']);
     if (kind === 'controle') rows.push(['Zona morta / gatilho', cfg.deadzone + '% / ' + cfg.gatilho + '%'], ['Mapeamento', 'Padrão de fábrica + software']);
     if (kind === 'teclado') rows.push(['Switch', cfg.switchTipo]);
@@ -640,6 +645,7 @@ function pageCustom() {
     const t = e.target;
     if (t.dataset.map) { cfg.map[t.dataset.map] = t.value; validate(false); }
     if (t.id === 'cor') cfg.cor = t.value;
+    if (t.id === 'nome-teclado') cfg.nomeTeclado = t.value;
     if (t.id === 'sw') cfg.switchTipo = t.value;
     if (t.id === 'dpi') { cfg.dpi = +t.value; $('#dpiv').textContent = t.value; }
     if (t.id === 'poll') cfg.polling = +t.value;
